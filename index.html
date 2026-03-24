@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Thiệp Mời 10 Năm - CLB Cờ Vua Cờ Tướng</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+
+        .location-sticker {
+            position: absolute;
+            top: 25px;
+            left: 40px;
+            z_index: 10;
+            width: 100px;
+            height: auto;
+            border-radius: 12px;
+            filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.15));
+            transtion: all o.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            pointer-events: auto;
+        }
+
+        .thanks-sticker {
+            position: absolute; 
+            bottom: 10px; 
+            left: 25px; 
+            z-index: 10; 
+            width: 90px; 
+            height: auto; 
+            border-radius: 12px;
+            filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.15));
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            pointer-events: auto;
+        }
+
+        .foreword-sticker {
+            position: absolute;
+            top: -5px;
+            left: 40px;
+            z-index: 10;
+            width: 100px; 
+            height: auto; 
+            
+            border-radius: 12px;
+            filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.15));
+            
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            pointer-events: auto; 
+        }
+        .guestbook-card-sticker {
+            position: absolute;
+            top: -5px; 
+            right: 40px; 
+            z-index: 10; 
+            
+            width: 115px;
+            height: auto; 
+
+            filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.15)); 
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+            cursor: pointer;
+            pointer-events: auto; 
+        }
+        .card-sticker-v2 {
+            position: absolute;
+            top: 15px; 
+            right: 35px; 
+            z-index: 10; 
+            width: 75px; 
+            height: auto; 
+            border-radius: 10px; 
+
+            filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.15)); 
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            pointer-events: auto; 
+        }
+
+           
+            .card-sticker-v2:hover {
+                transform: scale(1.3) rotate(10deg); 
+                filter: drop-shadow(0 10px 15px rgba(0,0,0,0.3));
+            }
+
+        .intro-sticker {
+            display: block; 
+            margin: 20px auto 0 auto; 
+            width: 100px; 
+            height: auto; 
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));
+            pointer-events: none; 
+        }
+        :root {
+            --bg-color: #fdf3f6;
+            --pink-pastel: #ffb6c1;
+            --pink-dark: #d81b60;
+            --text-dark: #5c3a4d;
+            --glass-bg: rgba(255, 255, 255, 0.65);
+            --glass-border: rgba(255, 255, 255, 0.9);
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            overflow: hidden;
+            min-height: 100vh;
+        }
+        #bg-audio {
+            display: none;
+        }
+        #intro-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #fdf3f6 0%, #fce4ec 100%);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+
+        #interactive-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .intro-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            pointer-events: none;
+        }
+
+        .intro-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            color: var(--pink-dark);
+            margin-bottom: -15px;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.9);
+        }
+
+        .intro-subtitle {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2rem;
+            color: #8c5a73;
+            margin-bottom: 40px;
+        }
+
+        .btn-open {
+            position: relative;
+            z-index: 20;
+            cursor: pointer;
+            pointer-events: auto;
+            padding: 12px 45px;
+            background: rgba(255,255,255,0.9);
+            border: 1px solid var(--pink-pastel);
+            color: var(--pink-dark);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            border-radius: 50px;
+            letter-spacing: 2px;
+            box-shadow: 0 5px 15px rgba(216, 27, 96, 0.15);
+            transition: all 0.3s ease;
+        }
+
+            .btn-open:hover {
+                background: var(--pink-dark);
+                color: white;
+                transform: translateY(-3px);
+                box-shadow: 0 8px 20px rgba(216, 27, 96, 0.3);
+            }
+
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        #main-wrapper {
+            display: none;
+            opacity: 0;
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 650px;
+            margin: 0 auto;
+            padding: 40px 20px 80px 20px;
+            transition: opacity 1.5s ease;
+        }
+
+        .scroll-hint {
+            text-align: center;
+            color: #8c5a73;
+            margin-bottom: 25px;
+            font-size: 0.9rem;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+
+            40% {
+                transform: translateY(-10px);
+            }
+
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 25px 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(216, 27, 96, 0.08);
+            text-align: center;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+            .reveal.active {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        h2.title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: var(--pink-dark);
+            margin-bottom: 15px;
+            display: inline-block;
+            border-bottom: 1px solid rgba(216, 27, 96, 0.2);
+            padding-bottom: 10px;
+        }
+
+        p.text {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            text-align: justify;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .photo-list {
+            margin: 20px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .polaroid-card {
+            background: white;
+            padding: 12px 12px 15px 12px;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border: 1px solid #eee;
+            transform: rotate(-2deg);
+            transition: transform 0.4s;
+            text-align: center;
+        }
+
+            .polaroid-card.right {
+                transform: rotate(2deg);
+            }
+
+            .polaroid-card img {
+                width: 100%;
+                max-height: 350px;
+                object-fit: cover;
+                border-radius: 5px;
+                margin-bottom: 10px;
+            }
+
+        .image-caption {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+            color: var(--pink-dark);
+            line-height: 1.2;
+        }
+
+        .polaroid-card:hover {
+            transform: scale(1.02) rotate(0deg);
+            z-index: 10;
+            position: relative;
+        }
+
+        .guest-invite {
+            margin: 10px 0 15px 0;
+            text-align: center;
+        }
+
+            .guest-invite p {
+                font-family: 'Montserrat', sans-serif;
+                font-size: 1rem;
+                color: #777;
+                text-transform: uppercase;
+                letter-spacing: 2px;
+            }
+
+        .guest-name {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: var(--pink-dark);
+            margin-top: 5px;
+            font-weight: 700;
+            border-bottom: 1px solid var(--pink-pastel);
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .info-box {
+            background: rgba(255,255,255,0.8);
+            border-radius: 15px;
+            padding: 20px 15px;
+            border: 1px dashed rgba(216, 27, 96, 0.3);
+        }
+
+            .info-box p {
+                font-size: 0.9rem;
+                letter-spacing: 1.5px;
+                text-transform: uppercase;
+                color: #777;
+                margin-bottom: 8px;
+            }
+
+            .info-box h3 {
+                font-family: 'Playfair Display', serif;
+                color: var(--pink-dark);
+                margin: 5px 0;
+                font-size: 2.2rem;
+            }
+
+            .info-box.full-width {
+                grid-column: 1 / -1;
+            }
+
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            border-bottom: 1px solid rgba(216, 27, 96, 0.1);
+            padding-bottom: 10px;
+            text-align: left;
+        }
+
+        .timeline-time {
+            width: 70px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            color: var(--pink-dark);
+            font-size: 1.1rem;
+        }
+
+        .timeline-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .countdown-container {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 15px;
+        }
+
+        .time-box {
+            background: white;
+            padding: 15px 10px;
+            border-radius: 15px;
+            min-width: 70px;
+            box-shadow: 0 5px 15px rgba(216,27,96,0.1);
+            border: 1px solid var(--pink-pastel);
+        }
+
+            .time-box span {
+                display: block;
+                font-family: 'Playfair Display', serif;
+                font-size: 2.4rem;
+                font-weight: 700;
+                color: var(--pink-dark);
+                line-height: 1;
+            }
+
+            .time-box small {
+                font-size: 0.8rem;
+                text-transform: uppercase;
+                color: #777;
+                font-weight: 600;
+                letter-spacing: 1px;
+                margin-top: 5px;
+                display: block;
+            }
+
+        .guestbook {
+            text-align: left;
+            margin-bottom: 0;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 15px;
+            background: rgba(255,255,255,0.9);
+            border: 1px solid rgba(216, 27, 96, 0.2);
+            border-radius: 10px;
+            font-family: inherit;
+            color: var(--text-dark);
+            outline: none;
+            transition: 0.3s;
+            font-size: 1rem;
+        }
+
+            input:focus, textarea:focus {
+                border-color: var(--pink-dark);
+                box-shadow: 0 0 10px rgba(255,182,193,0.3);
+            }
+
+        .send-btn {
+            background: var(--pink-dark);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            align-self: center;
+            transition: 0.3s;
+            font-size: 1rem;
+        }
+
+            .send-btn:hover {
+                background: #fff;
+                color: var(--pink-dark);
+                transform: scale(1.05);
+                border: 1px solid var(--pink-dark);
+            }
+
+        .comments-list {
+            max-height: 400px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+            .comments-list::-webkit-scrollbar {
+                width: 5px;
+            }
+
+            .comments-list::-webkit-scrollbar-thumb {
+                background: var(--pink-pastel);
+                border-radius: 5px;
+            }
+
+        .comment-item {
+            background: white;
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 15px;
+            display: flex;
+            gap: 15px;
+            animation: fadeIn 0.5s ease;
+            border: 1px solid #fce4ec;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ffb6c1, #d81b60);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            color: white;
+            flex-shrink: 0;
+            font-size: 1.2rem;
+        }
+
+        .comment-content h4 {
+            margin: 0 0 2px 0;
+            font-family: 'Montserrat', sans-serif;
+            color: var(--pink-dark);
+            font-size: 1.05rem;
+        }
+
+        .comment-content p {
+            margin: 5px 0 0 0;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: #444;
+        }
+
+        .comment-time {
+            font-size: 0.75rem;
+            color: #aaa;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bg-audio" src="https://files.catbox.moe/hc60sz.mp3" loop preload="auto"></audio>
+
+    <div id="intro-screen">
+        <canvas id="interactive-canvas"></canvas>
+        <div class="intro-content">
+            <h1 class="intro-title">10 Years</h1>
+            <p class="intro-subtitle">Một thập kỷ thanh xuân</p>
+            <button class="btn-open" onclick="openInvitation()">MỞ THIỆP MỜI</button>
+            <img src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExY3l0c3hiN3Y0cWNka3h0ODNlYTlnejV1dHR2aXVkbG1uMWthMTNmYiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/754u3UNlbbc2tMg97K/giphy.gif"
+                 class="intro-sticker"
+                 alt="Sticker trang trí">
+        </div>
+    </div>
+
+    <canvas id="confetti-canvas"></canvas>
+
+    <div id="main-wrapper">
+        <p class="scroll-hint">👇 Chạm màn hình rồi cuộn xuống 👇</p>
+
+        <div class="reveal">
+            <img src="https://scontent.fdad3-3.fna.fbcdn.net/v/t39.30808-6/657369242_1614827667310747_3358466472543880456_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=13d280&_nc_ohc=sEO6ojFwVG4Q7kNvwFKIPl-&_nc_oc=AdqJfAsRzcqVbSoyQWO_2UtLetJD5qN_c5x5qCWBbT6IrA_nE8IMZFVkveLJ9eUotSn3jz7JSDjxnisSr7XCrudi&_nc_zt=23&_nc_ht=scontent.fdad3-3.fna&_nc_gid=ZtUXjALvOKWvAJMbXCGxMg&_nc_ss=7a32e&oh=00_AfxrlQJqA4sst0dO_Bo_NfKZKMCfTb-eel9b6m4sh-4t5Q&oe=69C74E8A" alt="Bìa 10 Năm" style="width: 100%; border-radius: 20px; margin-bottom: 10px; box-shadow: 0 10px 25px rgba(0,0,0,0.1);">
+        </div>
+
+        <div class="glass-card reveal style="position: relative; padding: 40px 20px;">
+            <h2 class="title">Foreword</h2>
+            <img src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExdTBsbzZpdnoxYzI5a2ZhaXoweW1iZGtwYzlnbmxraDhyMjlxZmc0ZCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/ifXWIrbONpgB5B6n5m/giphy.gif"
+                 class="foreword-sticker"
+                 alt="Sticker dễ thương Khung Foreword">
+            <p class="text">CLB Cờ vua – Cờ tướng xin trân trọng gửi lời chào đến quý thầy cô, quý đơn vị, quý vị khách quý cùng toàn thể các anh chị và các bạn.</p>
+            <p class="text">CLB Cờ vua – Cờ tướng - Trường Đại học Luật, Đại học Huế được thành lập với mong muốn xây dựng một môi trường lành mạnh, trí tuệ để sinh viên giao lưu, rèn luyện tư duy chiến lược, nâng cao bản lĩnh và phát triển kỹ năng cá nhân. Trải qua chặng đường 10 năm hình thành và phát triển, CLB đã trở thành mái nhà chung của nhiều thế hệ thành viên – nơi hội tụ của đam mê, sự kiên trì và tinh thần thi đấu cao thượng. Trong hành trình ấy, mỗi giải đấu, mỗi buổi sinh hoạt và mỗi thành viên đều góp phần tạo nên những dấu ấn đáng nhớ, đồng thời viết nên câu chuyện trưởng thành đầy tự hào của CLB qua từng năm tháng.</p>
+            <p class="text">Nhân dịp kỷ niệm 10 năm thành lập, CLB Cờ vua – Cờ tướng tổ chức lễ kỷ niệm như một dấu mốc ý nghĩa để cùng nhìn lại chặng đường đã qua, tri ân những đóng góp quý báu và tiếp tục lan tỏa tinh thần trí tuệ, bản lĩnh của Nhà Cờ trong tương lai.</p>
+        </div>
+
+        <div class="photo-list reveal">
+            <div class="polaroid-card">
+                <img src="https://scontent.fdad3-3.fna.fbcdn.net/v/t39.30808-6/657352662_1614471254013055_3642616416735535908_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=13d280&_nc_eui2=AeEbhKtmU_pl4kgYjLy8q4uu99SxrElI0dv31LGsSUjR23SCgZOPo1Hf18KmZo2VgG6SIcCKO3kaF8Qq0HW3QL7O&_nc_ohc=2gjtzSlqHSgQ7kNvwGMsQFe&_nc_oc=Adp8eNCvei8BN9SM16MfxEGcMixxl5OLlsfRLW_aUuRxA44OMA4ZIcBs5Cx4JkPES6eNSVtKaqBKx3Oml5xw_a-s&_nc_zt=23&_nc_ht=scontent.fdad3-3.fna&_nc_gid=8nqcp-mWhzk8uPBhfyXsWQ&_nc_ss=7a32e&oh=00_AfyWrRQx5HVe1svaZxmVRZ9rtAfUoim_OWfTyhHN9G5eFA&oe=69C76695" alt="Ảnh CLB 1">
+  
+                <div class="image-caption">"Together we create a sky..."</div>
+            </div>
+
+            <div class="polaroid-card right">
+                <img src="https://scontent.fdad3-3.fna.fbcdn.net/v/t39.30808-6/655759559_1614471360679711_3637735056373084689_n.jpg?_nc_cat=110&ccb=1-7&_nc_sid=13d280&_nc_eui2=AeEsKhMW4erTSXRGmhfJU0wnfzNWCgemDY5_M1YKB6YNjifGH_Rqk3Zm5hH-2kksi7W5it-qhrwI8AFRpkJRP9kS&_nc_ohc=S2HCAnQ9pL8Q7kNvwE6fsEV&_nc_oc=Adp-ZD_GoScqYN3bhib2Ek5nPWIzhwtiuKfaprFbMDd6WHdUaRfpRB7l048PRrs0RuGzvyWxaK-rHM3LbWIFMbEF&_nc_zt=23&_nc_ht=scontent.fdad3-3.fna&_nc_gid=oshyvnadU2nd65TzvUxcvw&_nc_ss=7a32e&oh=00_AfxEt8dC5hkPF4h2dzxF1y80eyC9zenm59iNBmmyaORhlg&oe=69C74C34" alt="Ảnh CLB 2">
+                <div class="image-caption">"Nơi thanh xuân tỏa sáng"</div>
+            </div>
+
+            <div class="polaroid-card">
+                <img src="https://scontent.fsgn5-6.fna.fbcdn.net/v/t39.30808-6/602401473_1415361713933963_3009898363003633809_n.jpg?_nc_cat=111&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeFlmL0dPMT8EwoDkViIMS9TlfMNzsuc7FeV8w3Oy5zsV20NluIgnaOY5v4rBWw7hkUiLu9lKXAH4ErZR_9u745q&_nc_ohc=YUB1SxtaNJEQ7kNvwGQbm68&_nc_oc=Adr9VFG-ryiFytok-x5aollhsXbggR30_Eu7h7VuezlP2Q3WthGqjWgEt-_gksrCQaZlqu3Ti7Ku31qaswWM2DQg&_nc_zt=23&_nc_ht=scontent.fsgn5-6.fna&_nc_gid=YWvN9F1AiwHDgDsd-WqSUw&_nc_ss=7a32e&oh=00_AfzVls1S-BZHE89b-jxQyVtgfhe62zKoQgwPBwCloJNO7A&oe=69C68DB6" alt="Ảnh CLB 3">
+                <div class="image-caption">"Nỗ lực qua từng giải đấu"</div>
+            </div>
+
+            <div class="polaroid-card right">
+                <img src="https://scontent.fdad3-3.fna.fbcdn.net/v/t39.30808-6/656559626_1614471187346395_2162397488155535735_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=13d280&_nc_eui2=AeHC_RoZcwqUKH86vlgtBPPCnI4u9ozeWgScji72jN5aBKEp4p6ToOMfFzSJOj-HSPgYZ02zyElJlysmPfblmRO1&_nc_ohc=JQK8fdjMsK0Q7kNvwGHShJK&_nc_oc=AdpgD5o7k8vALu8r2-8wKs6HqLBNJ1kwUxNxevPLjwseKS83AYzH_NGP0rWKo_3xiVbCS_wUtI5mpvzafPePOf7O&_nc_zt=23&_nc_ht=scontent.fdad3-3.fna&_nc_gid=aY95DKuO6RD7YWZ_X9DhkA&_nc_ss=7a32e&oh=00_Afzol91lf_IHBlpCqny46N5tmcdGLqR_-qT4jjIL_3KITA&oe=69C74D4F" alt="Ảnh CLB 4">
+                <div class="image-caption">"Shine Your Way"</div>
+            </div>
+
+            <div class="polaroid-card">
+                <img src="https://scontent.fsgn5-1.fna.fbcdn.net/v/t39.30808-6/565217375_1358778922925576_901368771142009423_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeEpNA717OWRUqNgiEjjcUgAFDeamYO54EMUN5qZg7ngQ-eugriU5V4yfTjkqNb43L9DCpkuWISh_UNxf3Hqm7fJ&_nc_ohc=TOg6RrCt5BEQ7kNvwE0Xuze&_nc_oc=AdroVbAYXzELoKIYQX91G7ddvoDgZs7OmowNIb7rHfiAwOYsqntReAyjAlfaEjqYMuZEURZJcNPO7C883nQWPYYc&_nc_zt=23&_nc_ht=scontent.fsgn5-1.fna&_nc_gid=aF6qBEt98992xvCFswp_Rw&_nc_ss=7a32e&oh=00_Afw2AAM0NrxnS_ljeL2v1UG7yLjw_WVTie88epxm7bdVtg&oe=69C68B4C" alt="Ảnh CLB 5">
+                <div class="image-caption">"Mãi mãi là gia đình"</div>
+            </div>
+        </div>
+
+        <div class="glass-card reveal style="position: relative;">
+            <div class="guest-invite">
+                <p style="font-family: 'Montserrat', sans-serif; font-size: 1.1rem; color: #777; text-transform: uppercase; letter-spacing: 3px;">
+                    Anniversary
+                </p>
+                <div class="guest-name" style="font-size: 3rem; margin-top: 10px; border-bottom: 2px solid var(--pink-pastel);">
+                    <img src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExaWFtb3BnMWs5bW44cnRreDdtM2JvN2R0cm9uY2xzcTNmc2ZxMmYzMSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/wYzNWKJ2jU4rNX6SAO/giphy.gif"
+                         class="card-sticker-v2" 
+                         alt="Sticker mèo lọt vào trong">
+                    10 Years Journey
+                </div>
+            </div>
+
+            <p style="font-size: 1.1rem; margin: 30px 0; line-height: 1.6; font-weight: 600; color: var(--text-dark); text-align: center; padding: 0 10px;">
+                Cùng chúng mình nhìn lại hành trình 10 năm tự hào và gắn kết <br>
+                của gia đình Cờ Vua - Cờ Tướng Đại học Luật, Đại học Huế.
+            </p>
+
+            <div class="info-grid">
+                <div class="info-box">
+                    <p>THỜI GIAN</p>
+                    <h3>17:30</h3>
+                    <p style="color: var(--text-dark); font-weight: 600; text-transform: none; font-size: 1.05rem;">Chủ Nhật<br>12/04/2026</p>
+                </div>
+                <div class="info-box">
+                    <p>ĐỊA ĐIỂM CHUNG</p>
+
+                    <p style="color: #555; font-weight: 800; font-family: 'Montserrat', sans-serif; text-transform: none; font-size: 1.2rem; margin: 10px 0 5px 0;">
+                        Nhà Hàng 
+                    </p>
+
+                    <h3 style="font-family: 'Playfair Display', serif; color: var(--pink-dark); font-size: 1.8rem; margin: 0; font-weight: 700;">
+                        HOÀNG VŨ 
+                    </h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-card reveal style="position: relative; padding: 40px 20px;">
+            <img src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExcGp6ZTY1ZjJ5bmk3M3Jxa2dhZGxhamQ2aG51cHE5bjhjZnlzMG9sNiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/CAKpbsAk91a9sT5Nak/giphy.gif"
+                 class="location-sticker"
+                 alt="sticker dia diem">
+            <div class="guest-invite">
+                <p style="font-family: 'Montserrat', sans-serif; font-size: 1.1rem; color: #777; text-transform: uppercase; letter-spacing: 3px;">
+                    Location
+                </p>
+                <div class="guest-name" style="font-size: 2.5rem; margin-top: 5px; border-bottom: 2px solid var(--pink-pastel);">
+                    Địa Điểm Tổ Chức
+                </div>
+            </div>
+
+            <div class="info-box full-width" style="background: rgba(255,182,193,0.1); border: 2px dashed var(--pink-pastel); margin-top: 25px; padding: 45px 25px 50px 25px; border-radius: 15px;">
+
+                <p style="color: #555; font-weight: 800; font-family: 'Montserrat', sans-serif; font-size: 1.3rem; margin-bottom: 5px;">
+                    NHÀ HÀNG
+                </p>
+                <h3 style="font-family: 'Playfair Display', serif; color: var(--pink-dark); font-size: 2.2rem; margin: 0; font-weight: 700;">
+                    HOÀNG VŨ
+                </h3>
+
+                <p style="font-family: 'Montserrat', sans-serif; font-size: 1rem; color: #444; font-style: normal; font-weight: 600; margin-top: 10px; border-top: 1px solid rgba(216, 27, 96, 0.1); padding-top: 10px;">
+                    📍 295 Trương Nữ Vương, Thuỷ Dương, Hương Thuỷ, TP. Huế
+                </p>
+
+                <hr style="border: 0; border-top: 1px solid rgba(216, 27, 96, 0.2); margin: 25px auto; width: 60%;">
+
+                <div style="display: flex; justify-content: space-around; gap: 30px; flex-wrap: wrap; margin-top: 35px;">
+                    <div style="flex: 1; min-width: 180px; margin-bottom: 15px;">
+                        <p style="color: var(--pink-dark); font-weight: 800; font-size: 1.1rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px;">
+                            PHẦN LỄ KỶ NIỆM
+                        </p>
+                        <p style="font-size: 1.5rem; font-weight: 700; color: #333;">17:30 - 19:00</p>
+                    </div>
+
+                    <div style="flex: 1; min-width: 180px;">
+                        <p style="color: var(--pink-dark); font-weight: 800; font-size: 1.1rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px;">
+                            TIỆC GIAO LƯU
+                        </p>
+                        <p style="font-size: 1.5rem; font-weight: 700; color: #333;">19:30 Trở đi</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-card reveal">
+            <h2 class="title">Timeline</h2>
+            <div class="timeline">
+                <div class="timeline-item"><div class="timeline-time">17:00</div><div>Đón tiếp khách mời & Check-in</div></div>
+                <div class="timeline-item"><div class="timeline-time">17:30</div><div>Khai mạc chương trình Lễ</div></div>
+                <div class="timeline-item"><div class="timeline-time">18:00</div><div>Phần Lễ</div></div>
+                <div class="timeline-item"><div class="timeline-time">19:30</div><div>Nhập tiệc & Giao lưu văn nghệ</div></div>
+            </div>
+        </div>
+
+        <div class="glass-card reveal style="position: relative; padding: 40px 20px;">
+            <h2 class="title">Lời Cảm Ơn</h2>
+            <img src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExZHNxbmpxZmczbDJ1ZzN6d2VvNmQzM3JjaG9mN29odnh1MTFidzJmaCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/JRUtn0sCuAn0bzfc4C/giphy.gif"
+                 class="thanks-sticker"
+                 alt="Sticker dễ thương Khung Lời Cảm Ơn">
+            <p style="font-size: 1.1rem; line-height: 1.8; color: #444; text-align: justify; text-justify: inter-word; padding: 0 10px; margin-bottom: 20px;">
+                10 năm – một hành trình không quá dài nhưng cũng không quá ngắn, đủ để Câu lạc bộ Cờ vua – Cờ tướng ghi dấu bằng biết bao kỷ niệm, sự nỗ lực và tình cảm của nhiều thế hệ thành viên cùng những người luôn đồng hành, ủng hộ Nhà Cờ.
+                Chúng tôi trân trọng và mong chờ được gặp lại quý vị khách quý trong buổi lễ kỷ niệm sắp tới, để cùng nhau nhìn lại chặng đường đã qua, sẻ chia những khoảnh khắc ý nghĩa và tiếp tục viết nên những “nước cờ” mới cho hành trình phía trước.
+                Xin chân thành cảm ơn và hẹn gặp lại tại Lễ kỷ niệm 10 năm Câu lạc bộ Cờ vua – Cờ tướng.
+            </p>
+
+            <div class="signature" style="text-align: right; font-family: 'Playfair Display', serif; font-style: italic; color: var(--pink-dark); font-size: 1.3rem; font-weight: 700;">
+                Trân trọng, <br>
+                Ban Chủ Nhiệm CLB
+            </div>
+        </div>
+
+        <div class="glass-card reveal">
+            <h2 class="title" style="font-size: 1.8rem;">Sự kiện sẽ bắt đầu sau</h2>
+            <div class="countdown-container">
+                <div class="time-box"><span id="days">00</span><small>Ngày</small></div>
+                <div class="time-box"><span id="hours">00</span><small>Giờ</small></div>
+                <div class="time-box"><span id="mins">00</span><small>Phút</small></div>
+                <div class="time-box"><span id="secs">00</span><small>Giây</small></div>
+            </div>
+        </div>
+
+        <div class="glass-card guestbook reveal style="position: relative; padding: 40px 20px;">
+            <img src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExc2Uxdm1zNnY0NjhtZmZmcTAya3BhOGozcHZ1amNoYWF2dzZkdWkyMCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/KGjlaKWM8L2yoLrky6/giphy.gif"
+                 class="guestbook-card-sticker"
+                 alt="Sticker dễ thương Khung Guestbook">
+            <h2 class="title" style="display: block; text-align: center;">Guestbook ✨</h2>
+            <p style="text-align: center; margin-bottom: 20px;">Gửi ngàn lời chúc đến tuổi lên 10 của CLB</p>
+
+            <div class="input-group">
+                <input type="text" id="guestName" placeholder="Tên của bạn...">
+                <textarea id="guestMessage" rows="3" placeholder="Viết lời chúc..."></textarea>
+                <button class="send-btn" onclick="addComment()">Gửi lời chúc 💌</button>
+            </div>
+            <div class="comments-list" id="commentsContainer"></div>
+        </div>
+
+    </div>
+
+    <script>
+        var tag = document.createElement('script');
+        tag.src = "https://www.youtube.com/iframe_api";
+        var firstScriptTag = document.getElementsByTagName('script')[0];
+        firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+        var ytPlayer;
+        function onYouTubeIframeAPIReady() {
+            ytPlayer = new YT.Player('youtube-player', {
+                height: '1',
+                width: '1',
+                videoId: 'NZGHXy1IAHM',
+                playerVars: {
+                    'autoplay': 0,
+                    'controls': 0,
+                    'disablekb': 1,
+                    'loop': 1,
+                    'playlist': 'NZGHXy1IAHM',
+                    'playsinline': 1
+                }
+            });
+        }
+        let musicStarted = false;
+        function startMusic() {
+            if (!musicStarted) {
+                const bgAudio = document.getElementById('bg-audio');
+                bgAudio.play().then(() => {
+                    musicStarted = true;
+                }).catch(e => { });
+            }
+        }
+        window.addEventListener('click', startMusic);
+        window.addEventListener('touchstart', startMusic, { passive: true });
+        const introCanvas = document.getElementById('interactive-canvas');
+        const ctx1 = introCanvas.getContext('2d');
+        let particles = [];
+        let introIsVisible = true;
+
+        function resizeIntroCanvas() { introCanvas.width = window.innerWidth; introCanvas.height = window.innerHeight; }
+        window.addEventListener('resize', resizeIntroCanvas); resizeIntroCanvas();
+
+        let mouse = { x: null, y: null };
+        window.addEventListener('mousemove', (e) => {
+            if (!introIsVisible) return;
+            mouse.x = e.clientX; mouse.y = e.clientY;
+            createMouseParticles();
+        });
+        window.addEventListener('touchmove', (e) => {
+            if (!introIsVisible) return;
+            mouse.x = e.touches[0].clientX; mouse.y = e.touches[0].clientY;
+            createMouseParticles();
+        }, { passive: true });
+
+        function createMouseParticles() {
+            for (let i = 0; i < 6; i++) {
+                particles.push({ x: mouse.x, y: mouse.y, size: Math.random() * 5 + 1, speedX: Math.random() * 4 - 2, speedY: Math.random() * 4 - 2, life: 1 });
+            }
+        }
+
+        function drawIntroParticles() {
+            if (!introIsVisible) return;
+            ctx1.clearRect(0, 0, introCanvas.width, introCanvas.height);
+            for (let i = 0; i < particles.length; i++) {
+                let p = particles[i];
+                ctx1.fillStyle = `rgba(216, 27, 96, ${p.life})`;
+                ctx1.beginPath(); ctx1.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx1.fill();
+                p.x += p.speedX; p.y += p.speedY; p.life -= 0.015;
+                if (p.life <= 0) { particles.splice(i, 1); i--; }
+            }
+            requestAnimationFrame(drawIntroParticles);
+        }
+        drawIntroParticles();
+        const confettiCanvas = document.getElementById('confetti-canvas');
+        const ctx2 = confettiCanvas.getContext('2d');
+        let confetti = []; let orbs = [];
+        const colors = ['#ffb6c1', '#d81b60', '#ffffff', '#ffd700'];
+
+        function resizeConfetti() { confettiCanvas.width = window.innerWidth; confettiCanvas.height = window.innerHeight; }
+        window.addEventListener('resize', resizeConfetti); resizeConfetti();
+
+        for (let i = 0; i < 70; i++) { confetti.push({ x: Math.random() * window.innerWidth, y: Math.random() * window.innerHeight - window.innerHeight, size: Math.random() * 8 + 4, color: colors[Math.floor(Math.random() * colors.length)], speed: Math.random() * 2 + 1, angle: Math.random() * 360, spin: Math.random() * 0.2 - 0.1 }); }
+        for (let i = 0; i < 40; i++) { orbs.push({ x: Math.random() * window.innerWidth, y: Math.random() * window.innerHeight, radius: Math.random() * 3 + 1, speedY: Math.random() * 0.5 + 0.2, alpha: Math.random() }); }
+
+        function drawConfetti() {
+            ctx2.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            orbs.forEach(orb => {
+                ctx2.beginPath(); ctx2.arc(orb.x, orb.y, orb.radius, 0, Math.PI * 2);
+                ctx2.fillStyle = `rgba(255, 182, 193, ${Math.abs(Math.sin(orb.alpha))})`;
+                ctx2.shadowBlur = 10; ctx2.shadowColor = "#ffb6c1"; ctx2.fill(); ctx2.shadowBlur = 0;
+                orb.y -= orb.speedY; orb.alpha += 0.02;
+                if (orb.y < -10) { orb.y = confettiCanvas.height + 10; orb.x = Math.random() * confettiCanvas.width; }
+            });
+            confetti.forEach(c => {
+                ctx2.save(); ctx2.translate(c.x, c.y); ctx2.rotate(c.angle);
+                ctx2.fillStyle = c.color; ctx2.fillRect(-c.size / 2, -c.size / 2, c.size, c.size * 0.6); ctx2.restore();
+                c.y += c.speed; c.angle += c.spin; c.x += Math.sin(c.angle) * 0.5;
+                if (c.y > confettiCanvas.height) { c.y = -10; c.x = Math.random() * confettiCanvas.width; }
+            });
+            requestAnimationFrame(drawConfetti);
+        }
+        function openInvitation() {
+            if (ytPlayer && typeof ytPlayer.playVideo === 'function') {
+                ytPlayer.playVideo();
+            }
+            drawConfetti();
+            const intro = document.getElementById('intro-screen');
+            intro.style.transform = 'translateY(-100vh)';
+            intro.style.opacity = '0';
+
+            setTimeout(() => {
+                introIsVisible = false;
+                intro.style.display = 'none';
+                document.body.style.overflow = 'auto';
+                document.getElementById('main-wrapper').style.display = 'block';
+                setTimeout(() => { document.getElementById('main-wrapper').style.opacity = '1'; observeElements(); }, 50);
+            }, 800);
+        }
+        function observeElements() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('active'); } });
+            }, { threshold: 0.1 });
+            document.querySelectorAll('.reveal').forEach((el) => { observer.observe(el); });
+        }
+        const countDownDate = new Date("Apr 12, 2026 17:30:00").getTime();
+        const x = setInterval(function () {
+            const now = new Date().getTime();
+            const distance = countDownDate - now;
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = days < 10 ? "0" + days : days;
+            document.getElementById("hours").innerText = hours < 10 ? "0" + hours : hours;
+            document.getElementById("mins").innerText = minutes < 10 ? "0" + minutes : minutes;
+            document.getElementById("secs").innerText = seconds < 10 ? "0" + seconds : seconds;
+
+            if (distance < 0) {
+                clearInterval(x);
+                document.querySelector(".countdown-container").innerHTML = "<div class='time-box'><span>Đã đến giờ!</span></div>";
+            }
+        }, 1000);
+        var script1 = document.createElement('script');
+        script1.src = "https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js";
+        document.head.appendChild(script1);
+
+        var script2 = document.createElement('script');
+        script2.src = "https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js";
+        document.head.appendChild(script2);
+
+        script2.onload = function () {
+
+            const firebaseConfig = {
+                apiKey: "AIzaSyCcY0C6TQG8tyqybLYyM7DS8iRItae58o0",
+                authDomain: "thiep10nam.firebaseapp.com",
+                databaseURL: "https://thiep10nam-default-rtdb.firebaseio.com",
+                projectId: "thiep10nam",
+                storageBucket: "thiep10nam.firebasestorage.app",
+                messagingSenderId: "247019886430",
+                appId: "1:247019886430:web:eff7e79e489f69454ae1cf"
+            };
+            if (!firebase.apps.length) {
+                firebase.initializeApp(firebaseConfig);
+            }
+            const db = firebase.database();
+            const commentsRef = db.ref('guestbook_comments');
+            commentsRef.orderByChild('timestamp').on('value', (snapshot) => {
+                const container = document.getElementById('commentsContainer');
+                container.innerHTML = '';
+
+                const commentsArray = [];
+                snapshot.forEach((childSnapshot) => {
+                    commentsArray.push(childSnapshot.val());
+                });
+                commentsArray.reverse().forEach(c => {
+                    const commentHTML = `
+                                    <div class="comment-item">
+                                        <div class="avatar">${c.initial}</div>
+                                        <div class="comment-content">
+                                            <h4>${c.name} <span class="comment-time">(${c.time})</span></h4>
+                                            <p>${c.message}</p>
+                                        </div>
+                                    </div>`;
+                    container.insertAdjacentHTML('beforeend', commentHTML);
+                });
+            });
+            window.addComment = function () {
+                const nameInput = document.getElementById('guestName');
+                const messageInput = document.getElementById('guestMessage');
+                const name = nameInput.value.trim();
+                const message = messageInput.value.trim();
+                if (!name || !message) { alert('Bạn nhớ nhập đủ Tên và Lời chúc nhé!'); return; }
+                const safeName = name.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+                const safeMessage = message.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+                const now = new Date();
+                const timeString = now.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+                const dateString = now.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' });
+                const realTimeStamp = `${timeString} - ${dateString}`;
+                commentsRef.push({
+                    initial: safeName.charAt(0).toUpperCase(),
+                    name: safeName,
+                    time: realTimeStamp,
+                    message: safeMessage,
+                    timestamp: Date.now()
+                });
+
+                nameInput.value = ''; messageInput.value = '';
+            }
+        };
+    </script>
+    <script>
+        document.addEventListener('contextmenu', event => event.preventDefault());
+        document.onkeydown = function (e) {
+            if (e.keyCode == 123) return false; 
+            if (e.ctrlKey && e.shiftKey && e.keyCode == 'I'.charCodeAt(0)) return false;
+            if (e.ctrlKey && e.shiftKey && e.keyCode == 'C'.charCodeAt(0)) return false;
+            if (e.ctrlKey && e.shiftKey && e.keyCode == 'J'.charCodeAt(0)) return false;
+            if (e.ctrlKey && e.keyCode == 'U'.charCodeAt(0)) return false;
+        };
+    </script>
+    <style>
+        body {
+            -webkit-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+    </style>
+
+    <script>
+        document.addEventListener('contextmenu', e => e.preventDefault());
+        document.onkeydown = function (e) {
+            if (e.keyCode == 123) return false;
+            if (e.ctrlKey && e.shiftKey && e.keyCode == 'I'.charCodeAt(0)) return false;
+            if (e.ctrlKey && e.shiftKey && e.keyCode == 'C'.charCodeAt(0)) return false;
+            if (e.ctrlKey && e.shiftKey && e.keyCode == 'J'.charCodeAt(0)) return false;
+            if (e.ctrlKey && e.keyCode == 'U'.charCodeAt(0)) return false;
+            if (e.ctrlKey && e.keyCode == 'S'.charCodeAt(0)) return false;
+        };
+        (function () {
+            setInterval(function () {
+                debugger;
+            }, 100);
+        })();
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</body>
+</html>
